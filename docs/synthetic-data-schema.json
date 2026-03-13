@@ -1,0 +1,367 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/synthetic-data-schema.json",
+  "title": "Synthetic Clinician Demo Case Library",
+  "description": "JSON Schema for curated synthetic clinician demo cases. Synthetic data only; no treatment, dosing, risk-scoring, or real-patient identifiers are permitted.",
+  "type": "array",
+  "minItems": 6,
+  "maxItems": 8,
+  "items": {
+    "$ref": "#/$defs/case"
+  },
+  "$defs": {
+    "prohibitedPropertyNames": {
+      "propertyNames": {
+        "not": {
+          "enum": [
+            "name",
+            "date_of_birth",
+            "address",
+            "phone",
+            "email",
+            "medical_record_number",
+            "insurance_id",
+            "uploaded_file_path",
+            "raw_genomics_upload",
+            "treatment_recommendation",
+            "recommended_medication",
+            "recommended_dose",
+            "titration_plan",
+            "risk_score_vte",
+            "risk_score_cardiovascular",
+            "risk_score_cancer",
+            "patient_portal_message"
+          ]
+        }
+      }
+    },
+    "stringArray": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "case": {
+      "type": "object",
+      "allOf": [
+        {
+          "$ref": "#/$defs/prohibitedPropertyNames"
+        }
+      ],
+      "properties": {
+        "case_id": {
+          "type": "string",
+          "pattern": "^CASE-[0-9]{3}$",
+          "description": "Stable synthetic case identifier."
+        },
+        "case_label": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Short synthetic descriptor for the case library."
+        },
+        "demographics": {
+          "type": "object",
+          "allOf": [
+            {
+              "$ref": "#/$defs/prohibitedPropertyNames"
+            }
+          ],
+          "properties": {
+            "age_range": {
+              "type": "string",
+              "enum": [
+                "40-44",
+                "45-49",
+                "50-54",
+                "55-59"
+              ]
+            },
+            "life_stage": {
+              "type": "string",
+              "enum": [
+                "early perimenopause",
+                "late perimenopause",
+                "postmenopause",
+                "uncertain transition stage"
+              ]
+            }
+          },
+          "required": [
+            "age_range",
+            "life_stage"
+          ],
+          "additionalProperties": false
+        },
+        "presenting_concerns": {
+          "$ref": "#/$defs/stringArray",
+          "minItems": 2
+        },
+        "symptom_summary": {
+          "type": "object",
+          "allOf": [
+            {
+              "$ref": "#/$defs/prohibitedPropertyNames"
+            }
+          ],
+          "properties": {
+            "vasomotor_symptoms": {
+              "type": "string",
+              "enum": [
+                "none",
+                "mild",
+                "moderate",
+                "severe"
+              ]
+            },
+            "sleep_issues": {
+              "type": "string",
+              "enum": [
+                "none",
+                "mild",
+                "moderate",
+                "severe"
+              ]
+            },
+            "mood_symptoms": {
+              "type": "string",
+              "enum": [
+                "none",
+                "mild",
+                "moderate",
+                "severe"
+              ]
+            },
+            "cycle_changes": {
+              "type": "string",
+              "minLength": 1
+            },
+            "additional_notes": {
+              "$ref": "#/$defs/stringArray"
+            }
+          },
+          "required": [
+            "vasomotor_symptoms",
+            "sleep_issues",
+            "mood_symptoms",
+            "cycle_changes"
+          ],
+          "additionalProperties": false
+        },
+        "phq9": {
+          "type": "object",
+          "allOf": [
+            {
+              "$ref": "#/$defs/prohibitedPropertyNames"
+            }
+          ],
+          "properties": {
+            "responses": {
+              "type": "array",
+              "minItems": 9,
+              "maxItems": 9,
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3
+              }
+            },
+            "total_score": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 27
+            },
+            "severity_band": {
+              "type": "string",
+              "enum": [
+                "minimal",
+                "mild",
+                "moderate",
+                "moderately severe",
+                "severe"
+              ]
+            },
+            "item_9_positive": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "responses",
+            "total_score",
+            "severity_band",
+            "item_9_positive"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "$ref": "#/$defs/prohibitedPropertyNames"
+            },
+            {
+              "if": {
+                "properties": {
+                  "item_9_positive": {
+                    "const": true
+                  }
+                },
+                "required": [
+                  "item_9_positive"
+                ]
+              },
+              "then": {
+                "properties": {
+                  "responses": {
+                    "prefixItems": [
+                      {},
+                      {},
+                      {},
+                      {},
+                      {},
+                      {},
+                      {},
+                      {},
+                      {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 3
+                      }
+                    ]
+                  }
+                }
+              },
+              "else": {
+                "properties": {
+                  "responses": {
+                    "prefixItems": [
+                      {},
+                      {},
+                      {},
+                      {},
+                      {},
+                      {},
+                      {},
+                      {},
+                      {
+                        "const": 0
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "history_for_discussion": {
+          "type": "object",
+          "allOf": [
+            {
+              "$ref": "#/$defs/prohibitedPropertyNames"
+            }
+          ],
+          "properties": {
+            "psychiatric_history": {
+              "$ref": "#/$defs/stringArray"
+            },
+            "menstrual_or_menopause_history": {
+              "$ref": "#/$defs/stringArray"
+            },
+            "medical_context": {
+              "$ref": "#/$defs/stringArray"
+            },
+            "current_supports": {
+              "$ref": "#/$defs/stringArray"
+            },
+            "patient_preferences": {
+              "$ref": "#/$defs/stringArray"
+            }
+          },
+          "required": [
+            "psychiatric_history",
+            "menstrual_or_menopause_history",
+            "medical_context",
+            "current_supports",
+            "patient_preferences"
+          ],
+          "additionalProperties": false
+        },
+        "exploratory_genomics_panel": {
+          "type": "object",
+          "allOf": [
+            {
+              "$ref": "#/$defs/prohibitedPropertyNames"
+            }
+          ],
+          "properties": {
+            "display_only": {
+              "type": "boolean",
+              "const": true
+            },
+            "disclaimer": {
+              "type": "string",
+              "const": "Exploratory genomics display only. These markers are not used to generate real-world care directives or personalized scoring in this prototype."
+            },
+            "markers": {
+              "type": "array",
+              "minItems": 3,
+              "items": {
+                "type": "object",
+                "allOf": [
+                  {
+                    "$ref": "#/$defs/prohibitedPropertyNames"
+                  }
+                ],
+                "properties": {
+                  "gene": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "variant": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "genotype": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "note": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "Plain-language exploratory note with no care recommendation."
+                  }
+                },
+                "required": [
+                  "gene",
+                  "variant",
+                  "genotype",
+                  "note"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "display_only",
+            "disclaimer",
+            "markers"
+          ],
+          "additionalProperties": false
+        },
+        "discussion_prompts": {
+          "$ref": "#/$defs/stringArray",
+          "minItems": 3
+        }
+      },
+      "required": [
+        "case_id",
+        "case_label",
+        "demographics",
+        "presenting_concerns",
+        "symptom_summary",
+        "phq9",
+        "history_for_discussion",
+        "exploratory_genomics_panel",
+        "discussion_prompts"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

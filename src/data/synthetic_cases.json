@@ -1,0 +1,513 @@
+[
+  {
+    "case_id": "CASE-001",
+    "case_label": "Early perimenopause with moderate mood symptoms",
+    "demographics": {
+      "age_range": "45-49",
+      "life_stage": "early perimenopause"
+    },
+    "presenting_concerns": [
+      "irregular cycles",
+      "lower mood",
+      "brain fog"
+    ],
+    "symptom_summary": {
+      "vasomotor_symptoms": "mild",
+      "sleep_issues": "moderate",
+      "mood_symptoms": "moderate",
+      "cycle_changes": "Cycle length varies between 21 and 45 days.",
+      "additional_notes": [
+        "Reports increased irritability before skipped periods.",
+        "Wants help understanding whether symptoms may relate to menopause transition."
+      ]
+    },
+    "phq9": {
+      "responses": [
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        0,
+        0
+      ],
+      "total_score": 9,
+      "severity_band": "mild",
+      "item_9_positive": false
+    },
+    "history_for_discussion": {
+      "psychiatric_history": [
+        "No prior psychiatric hospitalization.",
+        "Remote postpartum depressive symptoms."
+      ],
+      "menstrual_or_menopause_history": [
+        "Increasing cycle variability over the past year."
+      ],
+      "medical_context": [
+        "No major chronic illness noted in synthetic case."
+      ],
+      "current_supports": [
+        "Primary care follow-up in place.",
+        "Partner support at home."
+      ],
+      "patient_preferences": [
+        "Prefers a broad discussion of options before making any care decisions."
+      ]
+    },
+    "exploratory_genomics_panel": {
+      "display_only": true,
+      "disclaimer": "Exploratory genomics display only. These markers are not used to generate real-world care directives or personalized scoring in this prototype.",
+      "markers": [
+        {
+          "gene": "CYP1A1",
+          "variant": "rs4646903",
+          "genotype": "AG",
+          "note": "Shown as a demo marker only; no clinical action is derived here."
+        },
+        {
+          "gene": "ESR1",
+          "variant": "rs9340799",
+          "genotype": "AG",
+          "note": "Emerging research context only; not used for personalized output."
+        },
+        {
+          "gene": "COMT",
+          "variant": "rs4680",
+          "genotype": "GA",
+          "note": "Displayed for exploratory review only."
+        }
+      ]
+    },
+    "discussion_prompts": [
+      "Clarify whether sleep disruption or mood symptoms are most impairing.",
+      "Review prior depressive episodes and current mental health supports.",
+      "Explain that genomics content is exploratory and not used for decision-making."
+    ]
+  },
+  {
+    "case_id": "CASE-002",
+    "case_label": "Vasomotor symptoms with severe sleep disruption",
+    "demographics": {
+      "age_range": "50-54",
+      "life_stage": "late perimenopause"
+    },
+    "presenting_concerns": [
+      "frequent hot flashes",
+      "night awakenings",
+      "daytime fatigue"
+    ],
+    "symptom_summary": {
+      "vasomotor_symptoms": "severe",
+      "sleep_issues": "severe",
+      "mood_symptoms": "mild",
+      "cycle_changes": "Three skipped cycles in the last six months.",
+      "additional_notes": [
+        "Reports concentration problems after poor sleep."
+      ]
+    },
+    "phq9": {
+      "responses": [
+        1,
+        1,
+        2,
+        3,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "total_score": 9,
+      "severity_band": "mild",
+      "item_9_positive": false
+    },
+    "history_for_discussion": {
+      "psychiatric_history": [
+        "No formal depression diagnosis in synthetic history."
+      ],
+      "menstrual_or_menopause_history": [
+        "Hot flashes increased over the last eight months."
+      ],
+      "medical_context": [
+        "Synthetic history includes migraine without aura."
+      ],
+      "current_supports": [
+        "Sleep hygiene counseling previously discussed."
+      ],
+      "patient_preferences": [
+        "Wants to understand symptom categories and care discussion options."
+      ]
+    },
+    "exploratory_genomics_panel": {
+      "display_only": true,
+      "disclaimer": "Exploratory genomics display only. These markers are not used to generate real-world care directives or personalized scoring in this prototype.",
+      "markers": [
+        {
+          "gene": "CYP1B1",
+          "variant": "rs1056836",
+          "genotype": "CG",
+          "note": "Demo-only marker display."
+        },
+        {
+          "gene": "FSHR",
+          "variant": "rs6165",
+          "genotype": "AG",
+          "note": "Evidence remains exploratory and non-decisional in this prototype."
+        },
+        {
+          "gene": "ESR1",
+          "variant": "rs2234693",
+          "genotype": "TC",
+          "note": "Presented for visual workflow testing only."
+        }
+      ]
+    },
+    "discussion_prompts": [
+      "Review symptom burden across vasomotor symptoms, sleep, and daytime function.",
+      "Clarify what additional history would be needed outside the prototype before any care decision.",
+      "Keep discussion at the level of general education rather than option selection."
+    ]
+  },
+  {
+    "case_id": "CASE-003",
+    "case_label": "Prior depression history with current mild symptoms",
+    "demographics": {
+      "age_range": "45-49",
+      "life_stage": "early perimenopause"
+    },
+    "presenting_concerns": [
+      "worry about recurrence of depression",
+      "mild sleep changes",
+      "irregular menses"
+    ],
+    "symptom_summary": {
+      "vasomotor_symptoms": "mild",
+      "sleep_issues": "mild",
+      "mood_symptoms": "mild",
+      "cycle_changes": "Longer intervals between periods over nine months.",
+      "additional_notes": [
+        "Symptoms are less severe than during prior depressive episode."
+      ]
+    },
+    "phq9": {
+      "responses": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "total_score": 4,
+      "severity_band": "minimal",
+      "item_9_positive": false
+    },
+    "history_for_discussion": {
+      "psychiatric_history": [
+        "Past major depressive episode in remission.",
+        "Previously benefited from psychotherapy."
+      ],
+      "menstrual_or_menopause_history": [
+        "Cycle changes began within the past year."
+      ],
+      "medical_context": [
+        "No acute medical safety issue represented in synthetic case."
+      ],
+      "current_supports": [
+        "Established therapist.",
+        "Supportive family network."
+      ],
+      "patient_preferences": [
+        "Interested in understanding symptom tracking without rushing to intervention."
+      ]
+    },
+    "exploratory_genomics_panel": {
+      "display_only": true,
+      "disclaimer": "Exploratory genomics display only. These markers are not used to generate real-world care directives or personalized scoring in this prototype.",
+      "markers": [
+        {
+          "gene": "COMT",
+          "variant": "rs4680",
+          "genotype": "AA",
+          "note": "Displayed for interface completeness only."
+        },
+        {
+          "gene": "ESR1",
+          "variant": "rs9340799",
+          "genotype": "GG",
+          "note": "No personalized output is generated from this marker."
+        },
+        {
+          "gene": "CYP1A1",
+          "variant": "rs4646903",
+          "genotype": "GG",
+          "note": "Marker remains exploratory in this prototype."
+        }
+      ]
+    },
+    "discussion_prompts": [
+      "Review prior depression history and current protective factors.",
+      "Clarify whether current symptoms are mild, intermittent, or escalating.",
+      "Reinforce that genomics display is exploratory only."
+    ]
+  },
+  {
+    "case_id": "CASE-004",
+    "case_label": "Severe PHQ-9 with item 9 positive",
+    "demographics": {
+      "age_range": "50-54",
+      "life_stage": "late perimenopause"
+    },
+    "presenting_concerns": [
+      "persistent low mood",
+      "insomnia",
+      "loss of interest",
+      "feeling overwhelmed"
+    ],
+    "symptom_summary": {
+      "vasomotor_symptoms": "moderate",
+      "sleep_issues": "severe",
+      "mood_symptoms": "severe",
+      "cycle_changes": "Only one period in the last six months.",
+      "additional_notes": [
+        "Synthetic case designed to test crisis escalation state."
+      ]
+    },
+    "phq9": {
+      "responses": [
+        3,
+        3,
+        2,
+        3,
+        2,
+        2,
+        3,
+        2,
+        1
+      ],
+      "total_score": 21,
+      "severity_band": "severe",
+      "item_9_positive": true
+    },
+    "history_for_discussion": {
+      "psychiatric_history": [
+        "Prior anxiety disorder in synthetic history."
+      ],
+      "menstrual_or_menopause_history": [
+        "Menstrual irregularity and hot flashes progressed over the last year."
+      ],
+      "medical_context": [
+        "No real patient care data; case exists to test urgent UI behavior."
+      ],
+      "current_supports": [
+        "Limited current support engagement noted in synthetic scenario."
+      ],
+      "patient_preferences": [
+        "No preference data should override crisis workflow."
+      ]
+    },
+    "exploratory_genomics_panel": {
+      "display_only": true,
+      "disclaimer": "Exploratory genomics display only. These markers are not used to generate real-world care directives or personalized scoring in this prototype.",
+      "markers": [
+        {
+          "gene": "CYP1B1",
+          "variant": "rs1056836",
+          "genotype": "GG",
+          "note": "Hidden or visually deprioritized during crisis state."
+        },
+        {
+          "gene": "COMT",
+          "variant": "rs4680",
+          "genotype": "GA",
+          "note": "Not relevant to crisis workflow decisions."
+        },
+        {
+          "gene": "FSHR",
+          "variant": "rs6165",
+          "genotype": "AA",
+          "note": "Displayed only outside the urgent safety state."
+        }
+      ]
+    },
+    "discussion_prompts": [
+      "Routine prompts suppressed until urgent safety review is acknowledged.",
+      "Assess immediate safety concern and need for same-day escalation.",
+      "Do not continue routine menopause education before safety review."
+    ]
+  },
+  {
+    "case_id": "CASE-005",
+    "case_label": "Hormone-avoidant preference scenario",
+    "demographics": {
+      "age_range": "45-49",
+      "life_stage": "uncertain transition stage"
+    },
+    "presenting_concerns": [
+      "mood changes",
+      "hot flashes",
+      "desire to avoid hormone discussions at first visit"
+    ],
+    "symptom_summary": {
+      "vasomotor_symptoms": "moderate",
+      "sleep_issues": "moderate",
+      "mood_symptoms": "moderate",
+      "cycle_changes": "Cycle spacing inconsistent for six months.",
+      "additional_notes": [
+        "Synthetic preference scenario to test neutral educational framing."
+      ]
+    },
+    "phq9": {
+      "responses": [
+        1,
+        2,
+        1,
+        2,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "total_score": 8,
+      "severity_band": "mild",
+      "item_9_positive": false
+    },
+    "history_for_discussion": {
+      "psychiatric_history": [
+        "No prior severe psychiatric episode noted."
+      ],
+      "menstrual_or_menopause_history": [
+        "Uncertain symptom attribution between stress and menopause transition."
+      ],
+      "medical_context": [
+        "Requests a broad educational discussion instead of narrow solutioning."
+      ],
+      "current_supports": [
+        "Friend support network.",
+        "Regular exercise routine."
+      ],
+      "patient_preferences": [
+        "Wants non-directive discussion and does not want assumptions about care options."
+      ]
+    },
+    "exploratory_genomics_panel": {
+      "display_only": true,
+      "disclaimer": "Exploratory genomics display only. These markers are not used to generate real-world care directives or personalized scoring in this prototype.",
+      "markers": [
+        {
+          "gene": "ESR1",
+          "variant": "rs2234693",
+          "genotype": "TT",
+          "note": "Shown only to demonstrate labeling and disclaimer behavior."
+        },
+        {
+          "gene": "CYP1A1",
+          "variant": "rs4646903",
+          "genotype": "AA",
+          "note": "No metabolism label is assigned."
+        },
+        {
+          "gene": "COMT",
+          "variant": "rs4680",
+          "genotype": "GG",
+          "note": "Exploratory visual content only."
+        }
+      ]
+    },
+    "discussion_prompts": [
+      "Review symptom priorities while respecting the preference for non-directive discussion.",
+      "Clarify what general education categories would be useful.",
+      "Avoid framing any content as a recommendation."
+    ]
+  },
+  {
+    "case_id": "CASE-006",
+    "case_label": "Uncertain symptom attribution",
+    "demographics": {
+      "age_range": "40-44",
+      "life_stage": "uncertain transition stage"
+    },
+    "presenting_concerns": [
+      "fatigue",
+      "sleep disruption",
+      "intermittent mood changes"
+    ],
+    "symptom_summary": {
+      "vasomotor_symptoms": "mild",
+      "sleep_issues": "moderate",
+      "mood_symptoms": "mild",
+      "cycle_changes": "Menses still monthly but lighter than usual.",
+      "additional_notes": [
+        "Synthetic case designed to encourage clarification rather than premature interpretation."
+      ]
+    },
+    "phq9": {
+      "responses": [
+        1,
+        1,
+        1,
+        2,
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "total_score": 7,
+      "severity_band": "mild",
+      "item_9_positive": false
+    },
+    "history_for_discussion": {
+      "psychiatric_history": [
+        "No prior mood disorder diagnosis documented in synthetic case."
+      ],
+      "menstrual_or_menopause_history": [
+        "Symptoms may or may not reflect menopause transition."
+      ],
+      "medical_context": [
+        "Consider broad differential discussion outside the prototype's limited scope."
+      ],
+      "current_supports": [
+        "Primary care follow-up scheduled."
+      ],
+      "patient_preferences": [
+        "Wants clarification of what questions should be reviewed with a clinician."
+      ]
+    },
+    "exploratory_genomics_panel": {
+      "display_only": true,
+      "disclaimer": "Exploratory genomics display only. These markers are not used to generate real-world care directives or personalized scoring in this prototype.",
+      "markers": [
+        {
+          "gene": "FSHR",
+          "variant": "rs6165",
+          "genotype": "GG",
+          "note": "Not used to infer menopause timing in this prototype."
+        },
+        {
+          "gene": "ESR1",
+          "variant": "rs9340799",
+          "genotype": "AG",
+          "note": "Displayed without personalized claims."
+        },
+        {
+          "gene": "CYP1B1",
+          "variant": "rs1056836",
+          "genotype": "CC",
+          "note": "Exploratory display only."
+        }
+      ]
+    },
+    "discussion_prompts": [
+      "Clarify whether symptoms are cyclic, persistent, or linked to other stressors.",
+      "Review what additional history would be needed beyond this prototype.",
+      "Do not convert uncertainty into a care suggestion."
+    ]
+  }
+]

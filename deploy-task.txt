@@ -1,0 +1,54 @@
+Deploy the Women's Health Prototype to AWS. Set up a new EC2 instance and configure deployment.
+
+DEPLOYMENT REQUIREMENTS:
+1. Create AWS infrastructure (EC2 instance - t3.small or t3.medium)
+2. Set up security groups (HTTP/HTTPS on 80/443, SSH on 22)
+3. Configure the application for production
+4. Set up reverse proxy (Nginx or Caddy)
+5. Configure environment variables
+6. Set up systemd services for backend
+7. Build and deploy frontend
+8. Create deployment scripts
+
+DELIVERABLES:
+- infrastructure/terraform/ or aws/ folder with CloudFormation or Terraform configs
+- deploy/aws-setup.sh - AWS instance setup script
+- deploy/deploy.sh - Deployment script
+- backend/.env.production - Production environment template
+- frontend/.env.production - Production environment template
+- docs/deployment-guide.md - Step-by-step deployment instructions
+- Caddyfile or nginx.conf - Reverse proxy config
+- systemd/womens-health-backend.service - Service definition
+
+AWS INSTANCE SPECS:
+- Type: t3.small (2 vCPU, 2GB RAM) or t3.medium
+- OS: Ubuntu 22.04 LTS
+- Storage: 20GB SSD
+- Security Group: 
+  - Port 22 (SSH) - your IP only
+  - Port 80 (HTTP) - 0.0.0.0/0
+  - Port 443 (HTTPS) - 0.0.0.0/0
+
+DOMAIN (if available):
+- Use subdomain like womens-health.sunshineagents.com
+- Or use EC2 public IP for demo
+
+PRODUCTION CONFIGURATION:
+- Backend: FastAPI with uvicorn (not reload mode)
+- Frontend: Built static files served by Caddy/Nginx
+- Database: None (uses static JSON files)
+- SSL: Let's Encrypt with Caddy (auto HTTPS)
+
+DEPLOYMENT CHECKLIST:
+- [ ] AWS CLI configured with credentials
+- [ ] EC2 instance launched
+- [ ] Security groups configured
+- [ ] Domain DNS pointed (if using custom domain)
+- [ ] Code deployed to server
+- [ ] Dependencies installed
+- [ ] Services started
+- [ ] Health checks passing
+- [ ] SSL working (if using domain)
+
+Work in /home/seraphina-moon/projects/womens-health-prototype
+Create deployment infrastructure and scripts.

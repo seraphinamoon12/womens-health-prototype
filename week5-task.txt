@@ -1,0 +1,75 @@
+Implement Week 5 of the Women's Health Prototype v2 plan - Integration, QA, and Content Review:
+
+WEEK 5 GOALS:
+1. Integrate frontend and backend (ensure API connectivity)
+2. Test all 6 synthetic cases end-to-end
+3. Verify crisis path behavior (CASE-004 with PHQ-9 item 9 positive)
+4. Review all copy for regulatory-safe wording
+5. Remove any residual dosing, protocol, or risk-language leakage
+6. Create comprehensive test suite for full stack
+7. Document any issues found and fixes applied
+
+SAFETY REQUIREMENTS:
+- No treatment recommendations anywhere in the system
+- PHQ-9 item 9 must trigger crisis state with urgent UI
+- Crisis cases must NOT show genomics or education content
+- All user-facing text must include appropriate disclaimers
+- No real patient data handling
+
+DELIVERABLES:
+
+**Integration & Testing:**
+- frontend/src/config/api.config.js - API configuration with error handling
+- scripts/test-integration.sh - Shell script to run full integration tests
+- tests/integration/full-stack.test.js - Jest/Playwright integration tests (if feasible)
+- docs/week5-qa-report.md - Comprehensive QA findings and fixes
+
+**Manual Test Checklist (document in week5-qa-report.md):**
+1. Backend startup and health check
+2. Frontend startup and connectivity to backend
+3. Case library loads all 6 cases correctly
+4. Each case detail loads and displays correctly:
+   - CASE-001: Non-crisis, full content visible
+   - CASE-002: Non-crisis, full content visible
+   - CASE-003: Non-crisis, full content visible
+   - CASE-004: CRISIS - urgent banner, NO genomics/education
+   - CASE-005: Non-crisis, full content visible
+   - CASE-006: Non-crisis, full content visible
+5. 404 handling for invalid case ID
+6. Crisis case suppresses routine content (verify genomics hidden)
+7. All disclaimers visible on every screen
+8. No treatment language in any content
+
+**Content Review (scan all files):**
+- frontend/src/data/educationContent.js - verify no treatment advice
+- frontend/src/components/*.jsx - verify no dosing/protocol language
+- backend/app/services/*.py - verify no treatment recommendations
+- docs/*.md - verify all documentation is safety-compliant
+
+**Prohibited Terms to Check:**
+- "dose", "dosage", "mg", "micrograms"
+- "prescribe", "prescription"
+- "start estradiol", "start progesterone", "start HRT"
+- "treatment plan", "treatment recommendation"
+- "low risk", "high risk" (without clinical context)
+- "contraindicated", "should not take"
+- "fast metabolizer", "slow metabolizer"
+
+**Fixes to Apply (if found):**
+- Remove any prohibited terms
+- Add missing disclaimers
+- Ensure crisis state properly locks content
+- Update documentation with any changes
+
+**Week 5 QA Report Contents:**
+1. Executive Summary (pass/fail for each test)
+2. Backend Tests (17 unit tests status)
+3. Frontend Build Verification
+4. Integration Test Results (all 6 cases)
+5. Crisis Path Verification (CASE-004)
+6. Content Safety Review (prohibited terms scan)
+7. Issues Found and Fixes Applied
+8. Sign-off for Week 5 Completion
+
+Work in /home/seraphina-moon/projects/womens-health-prototype
+Focus on verification, testing, and fixing any issues. Document everything.

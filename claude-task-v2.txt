@@ -1,0 +1,5 @@
+This task file has been retired in favor of the repository docs.
+
+Current source of truth:
+- /home/seraphina-moon/projects/womens-health-prototype/docs/implementation-plan-v2.md
+- /home/seraphina-moon/projects/womens-health-prototype/docs/tasks.md

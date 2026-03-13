@@ -1,0 +1,33 @@
+Conduct a comprehensive code review of the Week 2 backend implementation for the Women's Health Prototype. Review all files created in the backend/ directory.
+
+FILES TO REVIEW:
+1. backend/app/main.py - FastAPI app scaffold
+2. backend/app/api/cases.py - Case library endpoints
+3. backend/app/services/phq9.py - PHQ-9 scoring service
+4. backend/app/services/crisis.py - Crisis state detection
+5. backend/app/services/discussion.py - Discussion summary generator
+6. backend/app/models/case.py - Pydantic models
+7. backend/app/core/config.py - Configuration
+8. backend/tests/test_phq9.py - PHQ-9 unit tests
+9. backend/tests/test_crisis.py - Crisis state unit tests
+10. backend/requirements.txt - Dependencies
+
+REVIEW CRITERIA:
+- Safety: No treatment/dosing/risk-score outputs? PHQ-9 crisis properly handled?
+- Correctness: PHQ-9 scoring accurate? Crisis trigger correct (item 9 > 0)?
+- Code quality: Clean architecture, proper error handling, type hints?
+- API design: RESTful endpoints, proper HTTP status codes?
+- Testing: Adequate test coverage? Edge cases handled?
+- Security: No PHI handling, synthetic data only, input validation?
+- Alignment with v2 plan: Clinician-facing only, discussion prompts not treatment?
+
+OUTPUT:
+Write findings to: /home/seraphina-moon/projects/womens-health-prototype/docs/week2-code-review.md
+
+Include:
+- Summary of review (pass/fail for each component)
+- Critical issues found (if any)
+- Recommendations for fixes
+- Confirmation that Week 2 is ready for Week 3, OR list of required fixes
+
+Be thorough and critical. This is a medical-adjacent application - safety first.

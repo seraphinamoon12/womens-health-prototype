@@ -1,0 +1,4 @@
+This task file has been retired.
+
+The repository no longer targets genomics-based treatment recommendations.
+Current scope is limited to a clinician-facing synthetic-case prototype with safety-first documentation and crisis escalation workflow.

@@ -1,0 +1,64 @@
+Implement Week 6 of the Women's Health Prototype v2 plan - Demo Hardening and Documentation:
+
+WEEK 6 GOALS:
+1. Polish UX for demo flow (smooth navigation, loading states, error handling)
+2. Add seed/reset utilities for synthetic data (reload cases, clear cache)
+3. Prepare demo script and screenshots guide
+4. Finalize implementation notes and known limitations
+5. Confirm all documentation states `synthetic only` and `not for medical decision-making`
+6. Create final project README with setup and run instructions
+7. Ensure build is demo-ready
+
+DEMO POLISH TASKS:
+- Add loading spinners/skeleton screens for API calls
+- Add error boundaries for graceful failure handling
+- Improve navigation transitions between CaseLibrary and CaseDetail
+- Add "Back to Cases" button on CaseDetail
+- Add case status indicators in library (crisis vs non-crisis)
+- Ensure mobile-responsive layout works
+- Add keyboard navigation support (accessibility)
+
+SEED/RESET UTILITIES:
+- backend/scripts/seed_cases.py - Reload synthetic cases from JSON
+- frontend/src/components/ResetDemo.jsx - Button to reload/refresh demo
+- Add cache-busting for case data reload
+
+DEMO SCRIPT:
+- docs/demo-script.md - Step-by-step demo walkthrough
+- Include: Opening, problem statement, demo flow, features shown, closing
+- 5-minute presentation structure
+
+SCREENSHOTS GUIDE:
+- docs/screenshots-guide.md - Key screens to capture for presentation
+- Include: Case Library, Non-Crisis Detail, Crisis State, PHQ-9 Display, Genomics Panel
+
+FINAL DOCUMENTATION:
+- README.md (root) - Complete project overview, setup, run instructions
+- docs/implementation-notes.md - Technical architecture summary
+- docs/known-limitations.md - What's out of scope for this demo
+- docs/safety-summary.md - All safety measures in one place
+
+ACCEPTANCE CRITERIA VERIFICATION:
+Verify all 8 criteria are met:
+1. ✅ No real patient data accepted
+2. ✅ No consumer DNA upload available
+3. ✅ No treatment or dosing recommendations
+4. ✅ PHQ-9 item 9 triggers crisis escalation
+5. ✅ No VTE/cardiovascular false reassurance
+6. ✅ Genomics labeled exploratory and non-decisional
+7. ✅ Interface is clinician-facing
+8. ✅ Build is demo-ready within 6 weeks
+
+FINAL CHECKLIST:
+- [ ] Frontend builds without errors
+- [ ] Backend starts and serves API
+- [ ] All 6 synthetic cases load correctly
+- [ ] CASE-004 crisis state works correctly
+- [ ] All disclaimers visible
+- [ ] Demo script prepared
+- [ ] Screenshots guide prepared
+- [ ] README complete
+- [ ] All documentation reviewed
+
+Work in /home/seraphina-moon/projects/womens-health-prototype
+This is the final week - make it demo-ready!

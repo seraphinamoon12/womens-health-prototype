@@ -1,0 +1,55 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color: #e2e8f0;
+  background:
+    radial-gradient(circle at top, rgba(15, 118, 110, 0.18), transparent 34%),
+    linear-gradient(180deg, #020617 0%, #0f172a 100%);
+  font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  color: #e2e8f0;
+  background: transparent;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.route-fade {
+  animation: route-fade-in 220ms ease-out;
+}
+
+@keyframes route-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-3xl border border-slate-700/70 bg-slate-900/80 shadow-glow backdrop-blur;
+  }
+
+  .section-title {
+    @apply text-sm font-semibold uppercase tracking-[0.22em] text-teal-300;
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-full border border-slate-600 bg-slate-800/90 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-slate-200;
+  }
+}

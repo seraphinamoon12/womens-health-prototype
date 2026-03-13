@@ -1,0 +1,9 @@
+This task file has been retired.
+
+Active repository scope:
+- clinician-facing educational prototype
+- synthetic cases only
+- PHQ-9 crisis escalation workflow
+- exploratory genomics display with fixed disclaimers
+- no patient-facing workflow
+- no treatment or dosing recommendations

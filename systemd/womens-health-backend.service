@@ -1,0 +1,18 @@
+[Unit]
+Description=Women's Health Prototype FastAPI backend
+After=network.target
+
+[Service]
+Type=simple
+User=__APP_USER__
+Group=__APP_GROUP__
+WorkingDirectory=__APP_DIR__/backend
+EnvironmentFile=__ENV_FILE__
+ExecStart=__APP_DIR__/backend/.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port __BACKEND_PORT__ --app-dir __APP_DIR__/backend
+Restart=always
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

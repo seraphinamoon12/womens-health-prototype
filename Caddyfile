@@ -1,0 +1,18 @@
+__APP_DOMAIN__ {
+  encode gzip zstd
+  root * __FRONTEND_ROOT__
+  file_server
+
+  @api path /api/*
+  handle_path @api {
+    reverse_proxy __BACKEND_UPSTREAM__
+  }
+
+  header {
+    Referrer-Policy "strict-origin-when-cross-origin"
+    X-Content-Type-Options "nosniff"
+    X-Frame-Options "DENY"
+  }
+
+  try_files {path} /index.html
+}

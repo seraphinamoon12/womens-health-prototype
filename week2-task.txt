@@ -1,0 +1,38 @@
+Implement Week 2 of the Women's Health Prototype v2 plan:
+
+WEEK 2 GOALS:
+1. Scaffold FastAPI backend app
+2. Build synthetic case library endpoints (GET /cases, GET /cases/{id})
+3. Implement PHQ-9 scoring logic (calculate total score, severity band, item 9 status)
+4. Add crisis state rules for item 9 (trigger crisis when item 9 > 0)
+5. Add structured discussion-summary generator (clinician prompts, not treatment recommendations)
+
+SAFETY REQUIREMENTS:
+- No real patient data handling - use synthetic_cases.json only
+- No treatment/dosing/risk-score outputs
+- PHQ-9 item 9 must trigger crisis state
+- All endpoints must serve clinician-facing data only
+- No patient portal, no uploads, no PHI
+
+DELIVERABLES:
+- backend/app/main.py - FastAPI app scaffold with health check
+- backend/app/api/cases.py - Case library endpoints
+- backend/app/services/phq9.py - PHQ-9 scoring service
+- backend/app/services/crisis.py - Crisis state detection rules
+- backend/app/services/discussion.py - Discussion summary generator
+- backend/app/models/case.py - Pydantic models for case data
+- backend/app/core/config.py - App configuration
+- backend/requirements.txt - Python dependencies
+- backend/tests/test_phq9.py - Unit tests for PHQ-9 scoring
+- backend/tests/test_crisis.py - Unit tests for crisis state rules
+
+TECHNICAL REQUIREMENTS:
+- FastAPI with Pydantic models
+- Load synthetic_cases.json from src/data/
+- PHQ-9 scoring: sum of 9 items (0-3 each), severity bands (0-4 minimal, 5-9 mild, 10-14 moderate, 15-19 moderately severe, 20-27 severe)
+- Crisis trigger: item_9 > 0 (any positive response to "thoughts of hurting yourself")
+- Discussion prompts only - no treatment recommendations
+- Validation: Run scripts/validate_synthetic_cases.py before starting
+
+Work in /home/seraphina-moon/projects/womens-health-prototype
+Create backend/ directory structure. All code must be safety-first, no treatment outputs.

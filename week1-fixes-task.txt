@@ -1,0 +1,47 @@
+Fix all BLOCKING issues identified in the Week 1 code review to make Week 1 ready for Week 2 implementation.
+
+BLOCKING ISSUES TO FIX:
+
+1. **HIGH: Convert schema to real JSON Schema**
+   - File: docs/synthetic-data-schema.json
+   - Convert from descriptive format to standards-based JSON Schema
+   - Add type, properties, required, additionalProperties: false
+   - Must validate src/data/synthetic_cases.json
+   - Encode prohibited fields enforcement
+
+2. **HIGH: Resolve crisis-state ambiguity**
+   - File: docs/crisis-escalation-copy.md
+   - Define clear rule: crisis content stays active for full case review
+   - Routine sections remain unavailable after acknowledgement
+   - Replace ambiguous "until acknowledged" language
+
+3. **MEDIUM: Add persistent disclaimers to all wireframes**
+   - File: wireframes/clinician-interface-wireframes.md
+   - Screen 3 (crisis): Add full global safety banner
+   - Screen 4 (summary): Add persistent synthetic-only/clinician-only banner
+   - All screens must show same persistent header
+
+4. **MEDIUM: Separate crisis and non-crisis end states in workflow**
+   - File: wireframes/clerk-workflow.md
+   - Non-crisis cases: End on discussion prompts
+   - Crisis cases: End on safety-only prompts or locked crisis review state
+   - Do not collapse both into "End on clinician discussion prompts"
+
+5. **MEDIUM: Strengthen disclaimers.md**
+   - File: docs/disclaimers.md
+   - Expand footer short form OR explicitly state it cannot replace full disclaimer
+   - Ensure all required elements: synthetic-only, clinician-only, not-for-medical-decisions, education-only
+
+6. **Add validation step**
+   - Create a script or CI check to validate synthetic_cases.json against the schema
+   - Document the validation command
+
+ACCEPTANCE CRITERIA:
+- All 4 blocking issues resolved
+- Week 1 artifacts are strong enough to support Week 2 implementation
+- No treatment recommendations, dosing, or risk scores present
+- Crisis escalation is prominent and non-dismissible
+- All screens have persistent global disclaimers
+
+Work in /home/seraphina-moon/projects/womens-health-prototype
+Update the existing files in place. Be thorough with safety documentation.

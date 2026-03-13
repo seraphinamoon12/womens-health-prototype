@@ -1,0 +1,30 @@
+Conduct a comprehensive code review of the Week 1 deliverables for the Women's Health Prototype. Review all files created and identify any issues, inconsistencies, or improvements needed.
+
+FILES TO REVIEW:
+1. docs/intended-use.md - Explicit use and non-goals
+2. docs/synthetic-data-schema.json - Schema for synthetic cases
+3. docs/crisis-escalation-copy.md - PHQ-9 item 9 workflow text
+4. docs/educational-content-boundaries.md - Content boundaries
+5. docs/disclaimers.md - Required UI disclaimers
+6. wireframes/clinician-interface-wireframes.md - 4-screen ASCII wireframes
+7. wireframes/clerk-workflow.md - Workflow description
+8. src/data/synthetic_cases.json - 6 synthetic patient cases
+
+REVIEW CRITERIA:
+- Safety: Are all safety requirements met? Crisis escalation prominent?
+- Consistency: Do all files align with v2 plan requirements?
+- Completeness: Are all Week 1 deliverables present and adequate?
+- Regulatory: Are disclaimers sufficient? No treatment claims sneaking in?
+- Technical: Is the data schema sound? Cases realistic?
+- Usability: Are wireframes clear? Workflow logical?
+
+OUTPUT:
+Write findings to: /home/seraphina-moon/projects/womens-health-prototype/docs/week1-code-review.md
+
+Include:
+- Summary of review (pass/fail for each deliverable)
+- Critical issues found (if any)
+- Recommendations for fixes
+- Confirmation that Week 1 is ready for Week 2, OR list of required fixes
+
+Be thorough and critical. This is a medical-adjacent application - safety first.

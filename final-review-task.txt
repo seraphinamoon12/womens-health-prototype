@@ -1,0 +1,64 @@
+Conduct a comprehensive final code review of the entire Women's Health Prototype project. Review all components, services, documentation, and integration points. Identify and fix any issues found.
+
+REVIEW SCOPE:
+
+**Frontend Review:**
+- frontend/src/components/*.jsx - All React components
+- frontend/src/context/*.jsx - State management
+- frontend/src/services/*.js - API clients
+- frontend/src/data/*.js - Content data
+- frontend/src/utils/*.js - Utilities
+- frontend/src/App.jsx - Main app
+- frontend/src/config/*.js - Configuration
+
+**Backend Review:**
+- backend/app/api/*.py - API endpoints
+- backend/app/services/*.py - Business logic
+- backend/app/models/*.py - Data models
+- backend/app/core/*.py - Configuration
+- backend/app/main.py - App entry
+- backend/tests/*.py - Test files
+
+**Documentation Review:**
+- docs/implementation-plan-v2.md - Master plan
+- docs/demo-script.md - Demo presentation
+- docs/safety-summary.md - Safety measures
+- docs/known-limitations.md - Scope boundaries
+- docs/week5-qa-report.md - QA findings
+- README.md - Project overview
+
+**Data Review:**
+- src/data/synthetic_cases.json - Case data
+- docs/synthetic-data-schema.json - Schema
+
+**Integration Review:**
+- API contract between frontend/backend
+- Error handling consistency
+- Loading states and UX
+- Test coverage
+
+REVIEW CRITERIA:
+1. Safety: No prohibited terms, no treatment recommendations
+2. Code Quality: Clean code, proper error handling, type safety
+3. Integration: Frontend/backend work together correctly
+4. Documentation: Accurate, complete, consistent
+5. Tests: All pass, good coverage
+6. UX: Smooth demo flow, proper loading states
+
+ISSUES TO FIX:
+- Any bugs found
+- Any safety violations
+- Any inconsistent documentation
+- Any missing error handling
+- Any integration gaps
+- Any test failures
+
+OUTPUT:
+Write findings to: docs/final-code-review.md
+Include:
+- Summary of review scope
+- Issues found and severity
+- Fixes applied
+- Final sign-off status
+
+Fix all issues found. This is the final review before project completion.

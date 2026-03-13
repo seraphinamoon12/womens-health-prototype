@@ -1,0 +1,28 @@
+Create a revised Women's Health Prototype implementation plan (v2) that addresses ALL the critical issues found in the review:
+
+CRITICAL ISSUES TO FIX:
+1. Genomics claims overstated - SNP-to-treatment rules are NOT clinically validated. Remove all treatment/dosing recommendations based on genetics.
+2. FDA device risk - Patient-facing treatment recommendations trigger FDA SaMD. Make it clinician-facing with discussion prompts only.
+3. Clinical safety gaps - Add PHQ-9 suicide crisis protocol, remove false reassurance on VTE/CV risk.
+4. HIPAA compliance - Lightsail is NOT HIPAA-eligible. Use synthetic data only, no real PHI.
+5. Consumer DNA unreliable - 23andMe/Ancestry data has strand/normalization issues. Use synthetic demo data only.
+
+SAFE 6-WEEK DEMO SCOPE:
+- Synthetic patient profiles only (no real uploads)
+- Clinician-facing discussion tool (not patient-facing treatment advice)
+- PHQ-9 with crisis escalation workflow
+- Educational content about menopause options
+- Mock genomics panel labeled "exploratory / not for medical decisions"
+- No ML model, no treatment protocols, no dosing guidance
+
+STRUCTURE THE REVISED PLAN WITH:
+- Clear safety-first architecture
+- Synthetic data approach
+- Clinician workflow (not patient protocol generator)
+- Crisis escalation for mental health screening
+- Realistic 6-week timeline
+- Regulatory-safe positioning
+
+Write the complete revised plan to: /home/seraphina-moon/projects/womens-health-prototype/docs/implementation-plan-v2.md
+
+Make it safe, defensible, and achievable.

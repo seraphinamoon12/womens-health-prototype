@@ -1,0 +1,28 @@
+Implement Week 1 of the Women's Health Prototype v2 plan:
+
+WEEK 1 GOALS:
+1. Finalize intended use and non-goals documentation
+2. Define synthetic data schema (6-8 curated cases)
+3. Write crisis escalation workflow copy for PHQ-9 item 9
+4. Draft educational content boundaries and disclaimers
+5. Create wireframes/clerk workflow for clinician-facing interface
+6. Remove all patient-facing and treatment-recommendation requirements from codebase
+
+SAFETY REQUIREMENTS:
+- No real patient data handling
+- No treatment/dosing recommendations
+- PHQ-9 crisis escalation must be prominent
+- All genomics displays must have "exploratory only" disclaimers
+- Clinician-facing only (no patient portal)
+
+DELIVERABLES:
+- docs/intended-use.md - Explicit use and non-goals
+- docs/synthetic-data-schema.json - Schema for 6-8 synthetic cases
+- docs/crisis-escalation-copy.md - PHQ-9 item 9 workflow text
+- docs/educational-content-boundaries.md - What's allowed/not allowed
+- docs/disclaimers.md - All required UI disclaimers
+- wireframes/ - Clinician workflow diagrams or descriptions
+- src/data/synthetic_cases.json - Initial synthetic case data
+
+Work in /home/seraphina-moon/projects/womens-health-prototype
+Create all Week 1 deliverables. Be thorough with safety documentation.

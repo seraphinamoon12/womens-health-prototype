@@ -1,0 +1,58 @@
+Implement Week 4 of the Women's Health Prototype v2 plan - Education and Exploratory Genomics Display:
+
+WEEK 4 GOALS:
+1. Add menopause education pages/cards with proper content
+2. Polish mock genomics panel component with fixed disclaimers
+3. Add disclaimers and safety labels across all frontend screens
+4. Validate that genomics display has no downstream decision logic
+5. Ensure education content is for discussion only, not treatment guidance
+
+SAFETY REQUIREMENTS:
+- All education content must be clearly labeled as "for discussion only"
+- No treatment recommendations in education content
+- Genomics panel must have fixed "exploratory only" disclaimer
+- No genomics content shown during crisis cases (already enforced)
+- All screens must show persistent safety disclaimers
+- Educational content must not suggest specific therapies or dosing
+
+DELIVERABLES:
+- frontend/src/components/EducationPanel.jsx - Menopause education content
+- frontend/src/data/educationContent.js - Educational content data (safe, non-clinical)
+- frontend/src/components/DisclaimerModal.jsx - Modal for important safety disclaimers
+- frontend/src/components/FooterDisclaimer.jsx - Persistent footer safety text
+- Update frontend/src/components/CaseDetail.jsx - Integrate education panel
+- Update frontend/src/components/GenomicsPanel.jsx - Add fixed disclaimers
+- Update frontend/src/App.jsx - Add safety modal on first load
+- frontend/src/utils/safetyValidation.js - Validate no treatment logic in genomics
+- docs/week4-safety-validation.md - Document safety checks performed
+
+EDUCATION CONTENT TOPICS (Safe, General Information Only):
+- Menopause stages (perimenopause, menopause, postmenopause)
+- Common symptoms overview (vasomotor, sleep, mood, cognitive)
+- General treatment categories (hormonal vs non-hormonal approaches)
+- Shared decision-making concepts
+- Importance of individualized clinical assessment
+- When to seek medical evaluation (not specific recommendations)
+
+GENOMICS PANEL REQUIREMENTS:
+- Display mock SNP markers (CYP1A1, CYP1B1, COMT, ESR1, FSHR)
+- Show genotype only (no metabolism labels like "fast/slow metabolizer")
+- Fixed disclaimer: "Exploratory display only. Not used for treatment decisions."
+- No links between markers and specific treatments
+- No risk scores or predictions
+
+DISCLAIMER REQUIREMENTS:
+- Global header: Persistent on all screens
+- Footer: Short-form reminder on every screen
+- Education cards: "For educational discussion only"
+- Genomics panel: Fixed exploratory disclaimer
+- Crisis state: Safety-focused content only (no routine disclaimers needed)
+
+VALIDATION CHECKS:
+- Verify genomics panel has no treatment logic
+- Verify education content has no dosing/protocol recommendations
+- Verify all user-facing text includes appropriate disclaimers
+- Verify crisis state properly suppresses genomics and education
+
+Work in /home/seraphina-moon/projects/womens-health-prototype
+Update existing components and add new ones. All code must be safety-first.

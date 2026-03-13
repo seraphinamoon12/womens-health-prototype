@@ -1,0 +1,57 @@
+Implement Week 3 of the Women's Health Prototype v2 plan - Frontend Implementation:
+
+WEEK 3 GOALS:
+1. Build React frontend app scaffold
+2. Build clinician dashboard with case library view
+3. Build case selector and case detail views
+4. Display symptom summary and PHQ-9 results
+5. Implement high-visibility crisis escalation UI
+6. Connect to backend API (FastAPI endpoints)
+
+SAFETY REQUIREMENTS:
+- No real patient data handling - use API from backend only
+- Crisis cases must show URGENT banner and hide routine content
+- All screens must show persistent global safety header
+- No treatment/dosing/risk-score displays
+- PHQ-9 item 9 positive must trigger crisis state UI
+- Clinician-facing only (no patient portal)
+
+DELIVERABLES:
+- frontend/package.json - React app dependencies
+- frontend/src/App.jsx - Main app component with routing
+- frontend/src/components/SafetyHeader.jsx - Persistent safety banner
+- frontend/src/components/CaseLibrary.jsx - Case list view
+- frontend/src/components/CaseDetail.jsx - Case review view
+- frontend/src/components/CrisisBanner.jsx - High-visibility crisis UI
+- frontend/src/components/PHQ9Display.jsx - PHQ-9 results display
+- frontend/src/components/GenomicsPanel.jsx - Exploratory genomics (non-crisis only)
+- frontend/src/services/api.js - Backend API client
+- frontend/src/context/CaseContext.jsx - State management
+- frontend/README.md - Setup and run instructions
+
+TECHNICAL REQUIREMENTS:
+- React 18+ with functional components and hooks
+- React Router for navigation
+- Axios or fetch for API calls to backend (localhost:8000)
+- Tailwind CSS for styling (crisis banner must be high-contrast)
+- PropTypes for type checking
+- Components must handle both crisis and non-crisis case responses
+- Crisis UI: Red/orange banner, lock routine sections, show safety actions only
+
+API ENDPOINTS TO USE:
+- GET http://localhost:8000/cases - List all cases
+- GET http://localhost:8000/cases/{case_id} - Get case detail (returns CaseDetail or CrisisCaseDetail)
+- GET http://localhost:8000/health - Health check
+
+CRISIS UI BEHAVIOR:
+- If response has crisis_triggered=true:
+  - Show full-screen or prominent crisis banner
+  - Display crisis_copy and safety_actions
+  - HIDE: genomics panel, discussion summary, routine education
+  - Use warning colors (red/orange), urgent iconography
+  - Require acknowledgement before viewing (optional for demo)
+- If crisis_triggered=false:
+  - Show normal case review with all content
+
+Work in /home/seraphina-moon/projects/womens-health-prototype
+Create frontend/ directory structure. All code must be safety-first.

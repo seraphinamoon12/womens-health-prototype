@@ -1,0 +1,52 @@
+Fix all BLOCKING issues identified in the Week 2 code review to make Week 2 ready for Week 3 implementation.
+
+BLOCKING ISSUES TO FIX:
+
+1. **HIGH: Fix crisis-case API contract to suppress routine content**
+   - File: backend/app/api/cases.py
+   - When crisis_triggered=True, suppress exploratory_genomics_panel and routine discussion content
+   - Return only crisis-allowed fields: crisis_triggered, crisis_copy, safety_actions
+   - Do not expose genomics, routine education, or routine discussion prompts during crisis
+   - Add CrisisCaseDetail model that omits prohibited fields
+
+2. **MEDIUM: Fix test setup to run from repo root**
+   - Add backend/pytest.ini with pythonpath = .
+   - OR add __init__.py files to make backend a package
+   - Tests should run with: python3 -m pytest backend/tests/ from repo root
+   - No manual PYTHONPATH manipulation required
+
+3. **MEDIUM: Add API-level tests with FastAPI TestClient**
+   - File: backend/tests/test_api.py (new)
+   - Test GET /cases - returns list of cases
+   - Test GET /cases/{case_id} - returns case detail
+   - Test GET /cases/{invalid_id} - returns 404
+   - Test GET /health - returns healthy status
+   - Test crisis case - verify routine content is NOT in response
+   - Test non-crisis case - verify full content is present
+   - Use FastAPI TestClient from fastapi.testclient
+
+4. **Add controlled error handling for case loading**
+   - File: backend/app/api/cases.py
+   - Wrap JSON loading in try/except
+   - Return 500 with meaningful error if cases.json is missing/invalid
+   - Make /health endpoint resilient (shallow liveness, not dependent on data)
+
+5. **Expand crisis copy to include 988/emergency services**
+   - File: backend/app/services/crisis.py
+   - Add mention of 988 and emergency services to clinician_actions
+   - Align with approved crisis wording in docs/crisis-escalation-copy.md
+
+ACCEPTANCE CRITERIA:
+- All 3 blocking issues resolved
+- Tests pass from repo root: python3 -m pytest backend/tests/
+- API tests verify crisis response shape (no routine content during crisis)
+- Week 2 artifacts are strong enough to support Week 3 frontend integration
+
+SAFETY REQUIREMENTS:
+- No treatment recommendations in any response
+- Crisis cases never expose genomics or routine education
+- PHQ-9 item 9 > 0 triggers crisis state
+- All responses are clinician-facing only
+
+Work in /home/seraphina-moon/projects/womens-health-prototype
+Update existing files in place. Add new test file. Be thorough with safety.
